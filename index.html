@@ -108,8 +108,12 @@
             margin: 0;
             min-height: 100vh;
             min-height: 100dvh;
-            display: grid;
-            place-items: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* 内容高于视口时退回顶部对齐，避免居中导致顶部被裁掉 */
+            justify-content: safe center;
             padding: clamp(16px, 4vw, 40px) clamp(14px, 4vw, 32px);
             padding-bottom: calc(clamp(16px, 4vw, 40px) + env(safe-area-inset-bottom, 0px));
             font-family: var(--font);
@@ -534,6 +538,50 @@
             opacity: 0.8;
         }
 
+        /* ============ 7.1 免责说明 ============ */
+        .disclaimer {
+            margin-top: 18px;
+            padding: 15px 18px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+            text-align: left;
+        }
+
+        .disclaimer h2 {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0 0 7px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--text-soft);
+        }
+
+        .disclaimer p {
+            margin: 0;
+            font-size: 12.5px;
+            line-height: 1.72;
+            color: var(--text-mute);
+        }
+
+        .disclaimer ul {
+            margin: 8px 0 0;
+            padding-left: 17px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 12.5px;
+            line-height: 1.68;
+            color: var(--text-mute);
+        }
+
+        .disclaimer strong {
+            color: var(--text-soft);
+            font-weight: 650;
+        }
+
         /* ============ 8. Toast ============ */
         .toast {
             position: fixed;
@@ -641,6 +689,10 @@
             .card {
                 padding: 18px 16px;
                 border-radius: 20px;
+            }
+
+            .disclaimer {
+                padding: 13px 14px 14px;
             }
         }
 
@@ -756,6 +808,24 @@
             </svg>
             纯前端计算 · 无需联网 · 输入内容不会离开你的浏览器
         </p>
+
+        <section class="disclaimer" aria-labelledby="disclaimerTitle">
+            <h2 id="disclaimerTitle">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7.5v5.2"></path>
+                    <circle cx="12" cy="16.4" r="0.9" fill="currentColor" stroke="none"></circle>
+                </svg>
+                免责声明
+            </h2>
+            <p>本页面为个人开源工具，<strong>与创维集团及相关电视厂商无任何关联</strong>，未获其授权、认可或技术支持。算法来自公开资料的整理与复现，仅供设备所有者对<strong>自有设备</strong>进行调试、维护与学习研究。</p>
+            <ul>
+                <li>开启 ADB 会授予较高系统权限，可能导致数据丢失、系统异常或保修失效，请自行评估风险、提前备份。</li>
+                <li>请勿将本工具用于未经授权的设备访问或任何违法用途。</li>
+                <li>因使用或无法使用本工具而产生的任何直接或间接损失，作者不承担任何责任。</li>
+                <li>计算结果在浏览器本地生成，页面不收集、不上传 MAC 与随机码。</li>
+            </ul>
+        </section>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
